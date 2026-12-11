@@ -1,0 +1,29 @@
+# MCX trend bot settings. Amounts in rupees.
+
+[universe]
+# Mini contracts that fit ₹1.5 lakh. The risk manager skips any signal where
+# one lot would risk more than risk_per_trade_pct at the stop.
+symbols = ["CRUDEOILM", "NATGASMINI", "GOLDPETAL", "GOLDGUINEA", "SILVERMIC", "ZINCMINI", "ALUMINI"]
+
+[data]
+dir = "data"
+
+[risk]
+starting_capital = 150000
+max_loss_pct = 0.15        # kill switch at ₹1,27,500 equity (15% loss)
+risk_per_trade_pct = 0.02  # ₹3,000 at the stop on ₹1.5 lakh
+max_open_risk_pct = 0.06   # all open positions together
+max_margin_pct = 0.60
+max_lots = 5
+
+[strategy]
+entry_n = 55               # breakout above the 55-day high / below the 55-day low
+trend_n = 100              # only trade in the direction of the 100-day average
+use_trend_filter = true
+atr_n = 20
+stop_atr = 2.0             # initial stop 2 x ATR from entry
+trail_atr = 3.0            # trailing stop 3 x ATR from the best price since entry
+allow_short = true
+
+[execution]
+slippage_ticks = 2         # adverse ticks on every fill
